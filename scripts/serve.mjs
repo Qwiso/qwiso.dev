@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { readFile, stat, readdir } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { root } from './build.mjs';
 
@@ -29,7 +29,7 @@ http.createServer(async (req, res) => {
 }).listen(4173, '127.0.0.1', () => console.log('Local: http://127.0.0.1:4173'));
 
 async function snapshot() {
-  const files = ['index.html', 'style.css', 'blog.css', 'about.css', 'about.json', 'app.js', 'scripts/build.mjs', ... (await readdir(path.join(root, 'posts'))).map(f => 'posts/' + f)];
+  const files = ['index.html', 'style.css', 'pages.css', 'about.css', 'about.json', 'app.js', 'scripts/build.mjs'];
   return (await Promise.all(files.map(async f => `${f}:${(await stat(path.join(root, f))).mtimeMs}`))).join('|');
 }
 let previous = await snapshot(), busy = false;

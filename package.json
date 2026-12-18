@@ -8,10 +8,6 @@
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },
-  "dependencies": {
-    "marked": "^17.0.0",
-    "yaml": "^2.8.1"
-  },
   "devDependencies": {
     "wrangler": "^4.166.0"
   }
